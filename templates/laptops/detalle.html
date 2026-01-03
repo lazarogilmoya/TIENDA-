@@ -1,0 +1,16 @@
+
+<h2>{{ laptop }}</h2>
+<p>CPU: {{ laptop.procesador }}</p>
+<p>RAM: {{ laptop.ram }}</p>
+<p>Precio: ${{ laptop.precio }}</p>
+
+{% if laptop.stock > 0 %}
+  <button>Comprar</button>
+{% else %}
+  <h3>Encargar</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enviar encargo</button>
+  </form>
+{% endif %}

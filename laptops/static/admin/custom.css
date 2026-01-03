@@ -1,0 +1,109 @@
+/* Sobrescribir el logo del header del admin */
+#header-logo {
+    background-image: url('/static/admin/img/logo.png') !important;
+    background-size: contain;
+    width: 200px;
+    height: 50px;
+}
+/* ==============================
+   Estilo general del body
+   ============================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f8;
+}
+
+/* ==============================
+   Header del admin
+   ============================== */
+#header {
+    background: linear-gradient(135deg, #0077b6, #00a8e8);
+    color: white;
+}
+
+#header h1, #header a {
+    color: white !important;
+}
+
+/* ==============================
+   Sidebar
+   ============================== */
+#nav-sidebar {
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+}
+
+/* Links del sidebar */
+#nav-sidebar a {
+    color: #0077b6 !important;
+    font-weight: bold;
+}
+
+#nav-sidebar a:hover {
+    color: #005f8a !important;
+}
+
+/* ==============================
+   Tablas de lista (Change List)
+   ============================== */
+.change-list table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.change-list th {
+    background-color: #0077b6;
+    color: white;
+    text-transform: uppercase;
+}
+
+.change-list tr {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-radius: 6px;
+}
+
+/* ==============================
+   Botones
+   ============================== */
+button, input[type="submit"], .default {
+    background: linear-gradient(135deg, #0077b6, #00a8e8);
+    color: white;
+    border-radius: 6px;
+    border: none;
+    padding: 6px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover, input[type="submit"]:hover, .default:hover {
+    background: linear-gradient(135deg, #005f8a, #0095d1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ==============================
+   Filtros, selects y inputs
+   ============================== */
+.filter-select, select, input, textarea {
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    padding: 4px 6px;
+}
+
+/* ==============================
+   Mensajes de éxito / error
+   ============================== */
+.success, .info {
+    background-color: #2a9d8f !important;
+    color: white !important;
+    border-radius: 6px;
+}
+
+.error, .warning {
+    background-color: #e63946 !important;
+    color: white !important;
+    border-radius: 6px;
+}
+

@@ -1,0 +1,515 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda MA3</title>
+
+<link rel="icon" href="{% static 'admin/img/logo.jpeg' %}">
+
+<style>
+/* =====================
+   RESET Y BASE
+===================== */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+/* =====================
+   HEADER
+===================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+header h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg,#e6e8e9,#cfd3d6);
+    transition: .3s;
+}
+
+nav button:hover {
+    background: linear-gradient(135deg,#0077b6,#0096c7);
+    color: white;
+}
+
+/* =====================
+   SECCIONES
+===================== */
+section {
+    display: none;
+    padding: 100px 20px 40px;
+}
+
+section.active {
+    display: block;
+}
+
+/* =====================
+   HERO SLIDER
+===================== */
+.hero-slider {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: translateX(100%);
+    transition: transform 1s ease;
+}
+
+.slide.active {
+    transform: translateX(0);
+}
+
+.slide.prev {
+    transform: translateX(-100%);
+}
+
+.hero-slider::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,.4);
+    z-index: 1;
+}
+
+.hero-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: clamp(24px, 5vw, 42px);
+}
+
+.hero-content p {
+    font-size: clamp(14px, 3vw, 18px);
+}
+
+/* =====================
+   GRID PRODUCTOS
+===================== */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 6px 15px rgba(0,0,0,.1);
+    padding: 16px;
+    text-align: center;
+    transition: transform .3s, box-shadow .3s;
+}
+
+@media (hover:hover) {
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.placeholder {
+    font-size: 60px;
+    color: #999;
+    margin: 40px 0;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #2a9d8f;
+    color: white;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.descripcion {
+    font-size: 14px;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.precio {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* =====================
+   BOTONES
+===================== */
+button.comprar {
+    width: 100%;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#e63946,#f0655e);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =====================
+   REPARACIONES
+===================== */
+.reparaciones-container,
+.proceso-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.reparacion-card,
+.proceso-step {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,.1);
+}
+
+.proceso-step {
+    background: #0077b6;
+    color: white;
+}
+
+/* =====================
+   UBICACIÓN
+===================== */
+#somos iframe {
+    width: 100%;
+    height: 320px;
+    border: 0;
+}
+
+/* =====================
+   RESPONSIVE EXTRA
+===================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    section {
+        padding-top: 120px;
+    }
+
+    .hero-slider {
+        height: 260px;
+    }
+}
+/* =========================
+   REPARACIONES
+========================= */
+
+#reparaciones {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+#reparaciones h1 {
+    text-align: center;
+    font-size: clamp(24px, 4vw, 36px);
+    margin-bottom: 30px;
+}
+
+/* CONTENEDOR */
+.reparaciones-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    justify-items: center;
+    margin-bottom: 30px;
+}
+
+/* TARJETAS */
+.reparacion-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+/* EFECTO HOVER SOLO EN PC */
+@media (hover:hover) {
+    .reparacion-card:hover {
+        transform: translateY(-8px) scale(1.04);
+        box-shadow: 0 14px 30px rgba(0,0,0,.22);
+    }
+}
+
+/* IMAGEN */
+.reparacion-card img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* TÍTULO */
+.reparacion-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+/* LISTA */
+.reparacion-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.reparacion-card li {
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.reparacion-card li:last-child {
+    border-bottom: none;
+}
+
+/* RESPONSIVE EXTRA */
+@media (max-width: 480px) {
+    .reparacion-card {
+        max-width: 100%;
+    }
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-logo">
+        <img src="{% static 'admin/img/logo.jpeg' %}">
+        <h2>MA3 Store</h2>
+    </div>
+    <nav>
+        <button onclick="mostrar('inicio')">Inicio</button>
+        <button onclick="mostrar('laptops')">Laptops</button>
+        <button onclick="mostrar('electro')">Electro</button>
+        <button onclick="mostrar('reparaciones')">Reparaciones</button>
+        <button onclick="mostrar('somos')">Ubicación</button>
+    </nav>
+</header>
+
+<!-- INICIO -->
+<section id="inicio" class="active">
+    <div class="hero-slider">
+        <div class="slide active" style="background-image:url('{% static "admin/img/fondo1.png" %}')"></div>
+        <div class="slide" style="background-image:url('{% static "admin/img/fondo2.jpeg" %}')"></div>
+        <div class="slide" style="background-image:url('{% static "admin/img/fondo3.jpeg" %}')"></div>
+
+        <div class="hero-content">
+            <h1>Tienda MA3</h1>
+            <p>Laptops y electrodomésticos confiables</p>
+        </div>
+    </div>
+</section>
+
+<!-- LAPTOPS -->
+<section id="laptops">
+<h1>Laptops disponibles</h1>
+<div class="container">
+{% for l in laptops %}
+<div class="card">
+<img src="{{ l.imagen.url }}">
+<h3>{{ l.marca }} {{ l.modelo }}</h3>
+<div class="descripcion">
+Condición: {{ l.condicion }}<br>
+Procesador: {{ l.procesador }}<br>
+RAM: {{ l.ram }}<br>
+SSD: {{ l.almacenamiento }}
+</div>
+<div class="precio">{{ l.precio }} USD</div>
+<button class="comprar"
+onclick="whatsAppOrder('{{ l.marca }} {{ l.modelo }} - {{ l.precio }} USD','{{ numero_whatsapp }}')">
+Comprar
+</button>
+</div>
+{% endfor %}
+</div>
+</section>
+
+<!-- ELECTRO -->
+<section id="electro">
+<h1>Electrodomésticos</h1>
+<div class="container">
+{% for e in electrodomesticos %}
+<div class="card">
+<img src="{{ e.imagen.url }}">
+<h3>{{ e.marca }} {{ e.modelo }}</h3>
+<div class="precio">{{ e.precio }} USD</div>
+<button class="comprar"
+onclick="whatsAppOrder('{{ l.marca }} {{ l.modelo }} - {{ l.precio }} USD','{{ numero_whatsapp }}')">
+Comprar
+</button>
+</div>
+{% endfor %}
+</div>
+</section>
+
+<!-- REPARACIONES -->
+<section id="reparaciones">
+<h1>🔧 Reparaciones</h1>
+<div class="reparaciones-container">
+<div class="reparacion-card">Laptops</div>
+<div class="reparacion-card">PC</div>
+<div class="reparacion-card">Electrodomésticos</div>
+</div>
+<!-- Servicios -->
+  <div class="reparaciones-container">
+    <div class="reparacion-card">
+      <img src="{% static 'admin/img/logo.jpeg' %}" alt="Laptop">
+      <h3>Laptops</h3>
+      <ul>
+        <li>Cambio de pantalla</li>
+        <li>Reparación de placa base</li>
+        <li>Reemplazo de baterías</li>
+      </ul>
+    </div>
+    <div class="reparacion-card">
+      <img src="{% static 'admin/img/logo.jpeg' %}" alt="PC">
+      <h3>PC y Accesorios</h3>
+      <ul>
+        <li>Actualización de hardware</li>
+        <li>Limpieza interna</li>
+        <li>Problemas de software</li>
+      </ul>
+    </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="somos">
+<h1>📍 Dónde estamos</h1>
+<iframe src="https://www.google.com/maps/embed?..."></iframe>
+</section>
+
+<script>
+function mostrar(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function whatsAppOrder(producto,numero){
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(producto)}`,"_blank");
+}
+
+function mostrar(id){
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function whatsAppOrder(producto,numero){
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(producto)}`,"_blank");
+}
+
+/* =====================
+   SLIDER EN BUCLE REAL
+===================== */
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function nextSlide() {
+    slides.forEach(slide => {
+        slide.classList.remove("active", "prev");
+    });
+
+    slides[current].classList.add("prev");
+
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+}
+
+setInterval(nextSlide, 5000);
+</script>
+
+</body>
+</html>
